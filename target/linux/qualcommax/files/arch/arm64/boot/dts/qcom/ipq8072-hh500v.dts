@@ -4,6 +4,8 @@
 
 #include "ipq8074.dtsi"
 #include "ipq8074-ess.dtsi"
+#include "ipq8074-nss.dtsi"
+#include "ipq8074-common.dtsi"
 #include "ipq8074-hk-cpu.dtsi"
 
 #include <dt-bindings/gpio/gpio.h>
@@ -325,15 +327,15 @@
 		#size-cells = <0>;
 		reg = <0>;
 
-		qca8075_0: ethernet-phy@0 {
-			compatible = "ethernet-phy-ieee802.4-c22";
-			reg = <0>;
+		qca8075_3: ethernet-phy@3 {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			reg = <3>;
 		};
 	};
 
-	qca8081: ethernet-phy@28 {
+	qca8081: ethernet-phy@16 {
 		compatible = "ethernet-phy-id004d.d101";
-		reg = <28>;
+		reg = <16>;
 		reset-deassert-us = <10000>;
 		reset-gpios = <&tlmm 44 GPIO_ACTIVE_LOW>;
 	};
@@ -344,17 +346,17 @@
 
 	switch_lan_bmp = <ESS_PORT4>;
 	switch_wan_bmp = <ESS_PORT6>;
-	switch_mac_mode = <MAC_MODE_QSGMII>;
+	switch_mac_mode = <MAC_MODE_PSGMII>;
 	switch_mac_mode2 = <MAC_MODE_SGMII_PLUS>;
 
 	qcom,port_phyinfo {
 			port@4 {
-				phy_address = <0>;
+				phy_address = <3>;
 				port_id = <4>;
 			};
 
 			port@6 {
-				phy_address = <28>;
+				phy_address = <16>;
 				port_id = <6>;
 				port_mac_sel = "QGMAC_PORT";
 			};
@@ -367,7 +369,7 @@
 
 &dp4 {
 	status = "okay";
-	phy-handle = <&qca8075_0>;
+	phy-handle = <&qca8075_3>;
 	label = "lan";
 };
 
